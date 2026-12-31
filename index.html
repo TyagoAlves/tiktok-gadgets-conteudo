@@ -1,130 +1,860 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conteúdo de Gadgets — Vídeos Curtos</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eef7}
-header{padding:22px 18px 10px;max-width:1100px;margin:auto}h1{margin:0 0 6px;font-size:28px}.sub{color:#9fb0c3;margin:0}
-main{max-width:1100px;margin:auto;padding:14px 18px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:#131c2e;border:1px solid #22314d;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card h3{margin:0 0 8px}.big{font-size:28px;font-weight:800;color:#5eead4}.muted{color:#9fb0c3;font-size:14px}
-.bar{height:12px;background:#22314d;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
-button,input,select,textarea{background:#0f172a;color:#e8eef7;border:1px solid #334155;border-radius:10px;padding:10px 12px;font:inherit}
-button{background:#0d9488;border-color:#0d9488;font-weight:700;cursor:pointer}button.ghost{background:transparent}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #22314d;text-align:left}
-.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#134e4a;color:#5eead4;font-size:12px;font-weight:700}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.item{background:#0f172a;border:1px solid #22314d;border-radius:12px;padding:12px;margin:10px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#131c2e;border-color:#334155}.tabs button.on{background:#0d9488}
-label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1e293b}label input{width:auto;margin-top:3px}
-a{color:#5eead4}footer{color:#64748b;text-align:center;padding:20px;font-size:13px}
-@media(max-width:560px){h1{font-size:23px}.big{font-size:23px}}
-</style><style>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>TikTok Gadgets — Conteúdo</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0a0f0d;
+    --surface:#121a16;
+    --surface-2:#18231d;
+    --text:#e8f2ec;
+    --dim:#8aa396;
+    --border:#1e2b24;
+    --accent:#2ee6a8;
+    --accent-dim:#123528;
+    --on-accent:#04241a;
+    --amber:#f5c451;
+    --danger:#f87171;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{overflow-x:hidden}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p,pre{margin:0}
+  button,input,textarea,select{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0;padding:0}
+  button:disabled{cursor:default}
+  button,select,input:not([type="checkbox"]):not([type="radio"]){min-height:2.25rem}
+  video{display:block;max-width:100%}
+  svg{display:block;flex:none}
+  main{
+    margin:0 auto;width:100%;max-width:72rem;
+    padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem 6rem;
+  }
 
-/* === Paridade visual (gradiente escuro) & Mobile (44px, formulários em coluna) === */
-html, body {
-  min-height: 100vh;
-}
-body {
-  background-color: #0b1220;
-  background-image:
-    radial-gradient(ellipse 80% 55% at 15% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 8%, rgba(20, 184, 166, 0.16), transparent 58%),
-    linear-gradient(165deg, #0b1220 0%, #0f1b2e 55%, #09131c 100%) !important;
-  background-attachment: fixed;
-}
-button, .btn, [role="button"], input[type="submit"], input[type="button"] {
-  min-height: 44px;
-}
-input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  min-height: 22px;
-  cursor: pointer;
-  accent-color: #10b981;
-}
-.table-wrap, .table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-table {
-  max-width: 100%;
-}
-@media (max-width: 600px) {
-  form, .form-row, .inline-form, .add-form {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
+  /* progresso até 1.000 */
+  .progress{
+    border-radius:var(--radius);border:1px solid var(--border);
+    background:var(--surface);padding:1rem;
   }
-  form input:not([type="checkbox"]):not([type="radio"]),
-  form select,
-  form textarea,
-  form button,
-  .form-row input,
-  .form-row select,
-  .form-row button {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    min-height: 44px !important;
+  .progress-top{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem}
+  .progress-label{font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--dim)}
+  .progress-num{font-size:2.25rem;line-height:1;font-weight:800}
+  .progress-num span{font-size:1.125rem;line-height:1.75rem;font-weight:700;color:var(--dim)}
+  .btn-update{
+    display:flex;align-items:center;gap:.5rem;border-radius:.75rem;
+    border:1px solid var(--border);background:var(--surface-2);
+    padding:.5rem .75rem;font-size:.875rem;line-height:1.25rem;font-weight:600;
   }
-  table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
-  }
-}
+  .bar{margin-top:.75rem;height:.75rem;overflow:hidden;border-radius:9999px;background:var(--bg)}
+  .bar>i{display:block;height:100%;border-radius:9999px;background:var(--accent);transition:width .3s ease}
+  .progress-note{margin-top:.5rem;font-size:.875rem;line-height:1.25rem;color:var(--dim)}
+  .counters{margin-top:.75rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center}
+  .counter{border-radius:.75rem;background:var(--bg);padding:.625rem .25rem;min-width:0}
+  .counter b{display:block;font-size:1.25rem;line-height:1;font-weight:800}
+  .counter span{display:block;margin-top:.25rem;white-space:nowrap;font-size:10px;line-height:1rem;font-weight:600;color:var(--dim)}
 
+  .empty-board{padding:4rem 0;text-align:center}
+  .empty-board h2{font-size:1.125rem;line-height:1.75rem;font-weight:700}
+  .empty-board p{margin-top:.25rem;font-size:.875rem;line-height:1.25rem;color:var(--dim)}
+  .btn-new-empty{
+    margin:0 auto;margin-top:.5rem;display:flex;align-items:center;gap:.5rem;
+    border-radius:.75rem;background:var(--accent);padding:.75rem 1.25rem;
+    font-weight:700;color:var(--on-accent);
+  }
 
-/* 4 colunas no desktop + deslizável no mobile */
-@media (min-width: 1024px) {
-  .board, .kanban, .grid, .columns {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  /* próximo vídeo */
+  .next{margin-top:1.25rem}
+  .next h2{
+    margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+    font-size:1.125rem;line-height:1.75rem;font-weight:800;
   }
-}
-@media (max-width: 768px) {
-  .board, .kanban, .columns {
-    display: flex !important;
-    flex-direction: row !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory;
-    gap: 12px !important;
-    padding-bottom: 12px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .board > *, .kanban > *, .columns > * {
-    flex: 0 0 88vw !important;
-    max-width: 88vw !important;
-    scroll-snap-align: start;
-  }
-}
+  .next h2 .when{font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--amber)}
+  .next-card{margin:0 auto;max-width:28rem}
 
+  /* quadro */
+  .board{margin-top:1.75rem}
+  .board-head{margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+  .board-head h2{font-size:1.125rem;line-height:1.75rem;font-weight:800}
+  .btn-new{
+    display:flex;align-items:center;gap:.375rem;border-radius:.75rem;
+    background:var(--accent);padding:.625rem .875rem;
+    font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--on-accent);
+  }
+  .tabs{margin-bottom:1rem;display:flex;gap:.5rem}
+  .tabs button{
+    flex:1;border-radius:.75rem;padding:.625rem .5rem;
+    font-size:.875rem;line-height:1.25rem;font-weight:700;
+    border:1px solid var(--border);background:var(--surface);color:var(--dim);
+    min-width:0;white-space:nowrap;
+  }
+  .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .list{display:flex;flex-direction:column;gap:1rem}
+  .list-empty{padding:2rem 0;text-align:center;font-size:.875rem;line-height:1.25rem;color:var(--dim)}
+  .kanban{display:none}
+
+  /* cartão de vídeo */
+  .card{overflow:hidden;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+  .card.hero{border-color:var(--accent)}
+  .card video{width:100%;background:#000;object-fit:contain;max-height:420px}
+  .card.hero video{max-height:62dvh}
+  .no-video{
+    display:flex;flex-direction:column;align-items:center;gap:.5rem;
+    background:var(--bg);padding:2.5rem 1rem;text-align:center;color:var(--dim);
+  }
+  .no-video .t{font-size:.875rem;line-height:1.25rem;font-weight:600}
+  .no-video .s{font-size:.75rem;line-height:1rem}
+  .card-body{padding:1rem}
+  .chips{margin-bottom:.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+  .chip{
+    display:inline-flex;align-items:center;gap:.25rem;border-radius:9999px;
+    padding:.25rem .625rem;font-size:.75rem;line-height:1rem;font-weight:600;
+    background:var(--surface-2);color:var(--dim);
+  }
+  .chip.amber{background:#2b2110;color:var(--amber)}
+  .chip.green{background:var(--accent-dim);color:var(--accent)}
+  .card h3{font-size:1rem;line-height:1.375;font-weight:700}
+  .card.hero h3{font-size:1.25rem;line-height:1.375}
+  .desc{
+    margin-top:.5rem;border-radius:.75rem;background:var(--bg);
+    padding:.625rem .75rem;font-size:.875rem;line-height:1.625;word-break:break-word;
+  }
+  .desc .tags{color:var(--accent)}
+  .copy-row{margin-top:.75rem;display:flex;gap:.5rem}
+  .copy-btn{
+    display:flex;flex:1;align-items:center;justify-content:center;gap:.375rem;
+    border-radius:.75rem;padding:.75rem .5rem;min-width:0;text-align:center;
+    font-size:.875rem;line-height:1.25rem;
+    border:1px solid var(--border);background:var(--surface-2);font-weight:600;
+  }
+  .copy-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+  .copy-btn:disabled{opacity:.4}
+  .metrics{
+    margin-top:.75rem;display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5rem;
+    border-radius:.75rem;background:var(--bg);padding:.625rem .75rem;
+    font-size:.875rem;line-height:1.25rem;text-align:left;
+  }
+  .metrics .nums{display:flex;align-items:center;gap:.5rem;font-weight:600;min-width:0}
+  .metrics .nums span{display:flex;align-items:center;gap:.25rem;white-space:nowrap}
+  .metrics .nums .gained{color:var(--accent)}
+  .metrics .edit-nums{font-size:.75rem;line-height:1rem;font-weight:600;color:var(--dim);white-space:nowrap}
+  .script-wrap{margin-top:.75rem}
+  .script-toggle{display:flex;align-items:center;gap:.25rem;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--dim)}
+  .script-toggle .chev{transition:transform .2s ease}
+  .script-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .script{
+    margin-top:.5rem;white-space:pre-wrap;border-radius:.75rem;background:var(--bg);
+    padding:.625rem .75rem;font-family:inherit;font-size:.875rem;line-height:1.625;color:var(--dim);
+    word-break:break-word;
+  }
+  .actions{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .actions button{
+    display:flex;align-items:center;gap:.5rem;border-radius:.75rem;
+    padding:.625rem 1rem;font-size:.875rem;line-height:1.25rem;font-weight:600;
+  }
+  .actions button:disabled{opacity:.5}
+  .btn-posted{background:var(--accent);color:var(--on-accent);font-weight:700}
+  .btn-outline{border:1px solid var(--border)}
+  .btn-soft{border:1px solid var(--border);background:var(--surface-2)}
+  .actions .btn-icon{padding:.625rem .75rem}
+  .btn-trash{border:1px solid var(--border);color:var(--danger)}
+  .btn-delete-confirm{background:var(--danger);color:#000;font-weight:700}
+  .confirm-row{display:flex;align-items:center;gap:.5rem}
+  .hidden-file{display:none}
+
+  /* toast */
+  .toast{
+    position:fixed;left:1rem;right:1rem;z-index:50;margin:0 auto;max-width:28rem;
+    bottom:calc(1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    border-radius:1rem;background:var(--accent);padding:.75rem 1rem;
+    text-align:center;font-size:.875rem;line-height:1.25rem;font-weight:700;color:var(--on-accent);
+    box-shadow:0 10px 15px -3px rgba(0,0,0,.4),0 4px 6px -4px rgba(0,0,0,.4);
+    display:none;
+  }
+  .toast.show{display:block}
+
+  /* sheets */
+  .sheet-backdrop{
+    position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(0,0,0,.7);
+  }
+  .sheet{
+    max-height:92dvh;width:100%;max-width:32rem;overflow-y:auto;
+    border-radius:1.5rem 1.5rem 0 0;background:var(--surface);
+    padding:1.25rem;
+    padding-bottom:max(1.25rem, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .sheet-head{margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+  .sheet-head h2{font-size:1.125rem;line-height:1.75rem;font-weight:700}
+  .sheet-close{border-radius:9999px;background:var(--surface-2);padding:.5rem}
+  .field{margin-bottom:.75rem;display:block}
+  .field>span{margin-bottom:.25rem;display:block;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--dim)}
+  .input{
+    width:100%;border-radius:.75rem;border:1px solid var(--border);background:var(--bg);
+    padding:.625rem .75rem;font-size:1rem;line-height:1.5rem;color:var(--text);outline:none;
+  }
+  .input:focus{border-color:var(--accent)}
+  textarea.input{resize:vertical}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+  .grid-2 .field{min-width:0}
+  .input{min-width:0}
+  .form-error{margin-bottom:.75rem;font-size:.875rem;line-height:1.25rem;font-weight:600;color:var(--danger)}
+  .sheet-sub{margin-bottom:1rem;font-size:.875rem;line-height:1.25rem;color:var(--dim)}
+  .btn-submit{
+    width:100%;border-radius:.75rem;background:var(--accent);padding:.75rem;
+    font-size:1rem;line-height:1.5rem;font-weight:700;color:var(--on-accent);
+  }
+  .btn-submit:disabled{opacity:.5}
+
+  @media (min-width:640px){
+    .sheet-backdrop{align-items:center}
+    .sheet{border-radius:1.5rem}
+  }
+  @media (min-width:1024px){
+    .next-card{max-width:32rem}
+    .tabs,.list{display:none}
+    .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:start}
+    .kanban h3.col-title{
+      margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;
+      font-size:.875rem;line-height:1.25rem;font-weight:800;text-transform:uppercase;
+      letter-spacing:.025em;color:var(--dim);
+    }
+    .kanban .count{border-radius:9999px;background:var(--surface-2);padding:.125rem .5rem;font-size:.75rem;line-height:1rem}
+    .col-cards{display:flex;flex-direction:column;gap:1rem}
+    .col-empty{
+      border-radius:var(--radius);border:1px dashed var(--border);
+      padding:2rem 0;text-align:center;font-size:.875rem;line-height:1.25rem;color:var(--dim);
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
 </style>
 </head>
-<body><header><h1>Conteúdo de Gadgets — Vídeos Curtos</h1><p class="sub">Planeje ideias, roteiros e postagens de gadgets. Dados de exemplo, salvos no navegador.</p></header>
-<main>
-<div class="card" style="margin-bottom:14px"><h3>Meta de seguidores (exemplo)</h3>
-<div class="bar"><i style="width:35%"></i></div><p class="muted">350 de 1.000 seguidores — número fictício para demonstração.</p></div>
-<div class="card"><h3>Novo cartão</h3><div class="row"><input id="newt" placeholder="Título do cartão">
-<button onclick="addCard()">Adicionar</button></div></div>
-<div class="cols" style="margin-top:14px" id="board"></div>
-</main>
-<footer>Projeto de demonstração — todos os dados exibidos são fictícios, apenas para exemplo.</footer>
+<body>
+<main id="app"></main>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-const KEY='gadgets-demo-v1';
-let cols=['Ideias','Roteiros','A postar','Postados'];
-let cards=JSON.parse(localStorage.getItem(KEY)||'null')||[{t:'Cabo multiuso (exemplo)',d:'Mostrar 3 usos em 30s',col:2},{t:'Suporte de celular (exemplo)',d:'Antes e depois',col:1},{t:'Mini luminária (exemplo)',d:'',col:0}];
-function save(){localStorage.setItem(KEY,JSON.stringify(cards))}
-function render(){board.innerHTML=cols.map((c,ci)=>`<div class="card"><h3>${c}</h3>`+
- cards.filter(x=>x.col===ci).map(x=>{const ix=cards.indexOf(x);
-  return `<div class="item"><b>${x.t}</b><p class="muted">${x.d||''}</p>
-  <div class="row">${ci>0?`<button class="ghost" onclick="move(${ix},-1)">← Voltar</button>`:''}
-  ${ci<cols.length-1?`<button onclick="move(${ix},1)">Avançar →</button>`:''}
-  <button class="ghost" onclick="del(${ix})">Excluir</button></div></div>`}).join('')+'</div>').join('')}
-function addCard(){const t=newt.value.trim();if(!t)return;cards.push({t:t,d:'',col:0});newt.value='';save();render()}
-function move(ix,d){cards[ix].col+=d;save();render()}
-function del(ix){cards.splice(ix,1);save();render()}
-render();
-</script></body></html>
+(function(){
+  "use strict";
+
+  var STORAGE_KEY = "tiktok-gadgets-original-ficticio-v1";
+  var STATUS_LABEL = { roteiro:"Roteiro", a_postar:"A postar", postado:"Postado" };
+  var STATUS_ORDER = ["a_postar","roteiro","postado"];
+  var TABS = [
+    ["todos","Todos"],
+    ["a_postar","A postar"],
+    ["roteiro","Roteiros"],
+    ["postado","Postados"]
+  ];
+
+  var I = {
+    copy:"M8 8h12v12H8z M4 4h12v12",
+    check:"M20 6 9 17l-5-5",
+    download:"M12 3v12 M6 11l6 6 6-6 M4 21h16",
+    upload:"M12 15V3 M6 9l6-6 6 6 M4 21h16",
+    plus:"M12 5v14 M5 12h14",
+    pencil:"M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z",
+    trash:"M3 6h18 M8 6V4h8v2 M6 6l1 15h10l1-15 M10 11v6 M14 11v6",
+    eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z M12 12h.01",
+    heart:"M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z",
+    comment:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z",
+    users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8",
+    clock:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M12 6v6l4 2",
+    x:"M18 6 6 18 M6 6l12 12",
+    chevron:"m6 9 6 6 6-6",
+    film:"M4 4h16v16H4z M4 9h16 M4 15h16 M9 4v16 M15 4v16"
+  };
+  function icon(d, size){
+    size = size || 18;
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function fmtNum(n){ return Number(n || 0).toLocaleString("pt-BR"); }
+
+  function fmtSchedule(iso){
+    if(!iso) return null;
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    var today = new Date();
+    function sameDay(a,b){
+      return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+    }
+    var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate()+1);
+    var hour = d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    if(sameDay(d,today)) return "Hoje às "+hour;
+    if(sameDay(d,tomorrow)) return "Amanhã às "+hour;
+    var day = d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}).replace(".","");
+    return day+" às "+hour;
+  }
+  function atTime(daysFromToday, hour){
+    var d = new Date();
+    d.setDate(d.getDate()+daysFromToday);
+    d.setHours(hour,0,0,0);
+    var pad = function(n){ return String(n).padStart(2,"0"); };
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());
+  }
+
+  function seedState(){
+    return {
+      followers: 342,
+      goal: 1000,
+      videos: [
+        { id:"ex1", status:"a_postar", product:"suporte dobrável de exemplo",
+          title:"Vídeo 1 — Celular escorregando do copo",
+          description:"Você ainda apoia o celular no copo para assistir?",
+          tags:"#gadgets #setup #achadinhos",
+          script:"0–2s: celular escorregando do copo. Texto na tela: “Você ainda faz isso?”\n2–9s: abre o suporte e encaixa o celular\n9–13s: dobra tudo e mostra o tamanho no bolso",
+          scheduledAt: atTime(0,12), views:0, likes:0, comments:0, followersGained:0 },
+        { id:"ex2", status:"a_postar", product:"organizador de cabos de exemplo",
+          title:"Vídeo 2 — Atrás da mesa virou um ninho de fios",
+          description:"Quantos cabos soltos tem atrás da sua mesa agora?",
+          tags:"#gadgets #organizacao #tecnologia",
+          script:"0–2s: close no emaranhado de cabos atrás da mesa\n2–9s: prende cada cabo no organizador, um por um\n9–13s: antes e depois lado a lado",
+          scheduledAt: atTime(0,19), views:0, likes:0, comments:0, followersGained:0 },
+        { id:"ex3", status:"roteiro", product:"luminária portátil de exemplo",
+          title:"Vídeo 3 — Luz de emergência que cabe no bolso",
+          description:"Você tem alguma luz reserva em casa pra quando falta energia?",
+          tags:"#gadgets #utilidades #casa",
+          script:"0–2s: quarto escuro, clique e a luminária acende\n2–9s: mostra os níveis de brilho na parede\n9–13s: guarda no bolso e encerra",
+          scheduledAt: atTime(1,12), views:0, likes:0, comments:0, followersGained:0 },
+        { id:"ex4", status:"roteiro", product:"mini aspirador de exemplo",
+          title:"Vídeo 4 — Farelo no teclado nunca mais",
+          description:"Seu teclado também guarda o lanche da semana inteira?",
+          tags:"#gadgets #setup #limpeza",
+          script:"0–2s: vira o teclado e cai uma chuva de farelo\n2–9s: passa o mini aspirador entre as teclas\n9–13s: mostra o reservatório cheio",
+          scheduledAt: atTime(1,19), views:0, likes:0, comments:0, followersGained:0 },
+        { id:"ex5", status:"roteiro", product:"hub USB de exemplo",
+          title:"Vídeo 5 — Uma porta vira quatro em segundos",
+          description:"Quantas portas USB seu notebook tem? Aqui faltava sempre uma.",
+          tags:"#gadgets #tecnologia #setup",
+          script:"0–2s: notebook sem nenhuma porta livre\n2–9s: conecta o hub e pluga tudo de uma vez\n9–13s: mostra os quatro funcionando juntos",
+          scheduledAt: atTime(2,12), views:0, likes:0, comments:0, followersGained:0 },
+        { id:"ex6", status:"postado", product:"garrafa térmica de exemplo",
+          title:"Vídeo 6 — Gelo depois de 6 horas: mito ou verdade?",
+          description:"Quanto tempo sua garrafa segura o gelo de verdade?",
+          tags:"#gadgets #teste #utilidades",
+          script:"0–2s: gelo entrando na garrafa, relógio na tela\n2–9s: cortes do relógio avançando\n9–13s: abre e mostra o gelo inteiro",
+          scheduledAt: null, views:4820, likes:312, comments:27, followersGained:19 },
+        { id:"ex7", status:"postado", product:"teclado compacto de exemplo",
+          title:"Vídeo 7 — Teclado pequeno, mesa gigante",
+          description:"Você trocaria o teclado grande por um compacto assim?",
+          tags:"#gadgets #setup #teclado",
+          script:"0–2s: os dois teclados lado a lado\n2–9s: digita rápido no compacto\n9–13s: mostra o espaço que sobrou na mesa",
+          scheduledAt: null, views:3140, likes:198, comments:18, followersGained:11 },
+        { id:"ex8", status:"postado", product:"câmera de ação de exemplo",
+          title:"Vídeo 8 — Teste de estabilização na bicicleta",
+          description:"A diferença de estabilização te convenceu ou nem tanto?",
+          tags:"#gadgets #camera #teste",
+          script:"0–2s: imagem tremida do celular no guidão\n2–9s: mesmo trecho com a câmera de ação\n9–13s: tela dividida comparando os dois",
+          scheduledAt: null, views:6275, likes:441, comments:35, followersGained:24 }
+      ]
+    };
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.videos)) return parsed;
+      }
+    }catch(e){}
+    return seedState();
+  }
+  var state = load();
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var filter = "todos";
+  var toastTimer = null;
+  var openScripts = {};      // instanceKey -> true
+  var confirmDeletes = {};   // instanceKey -> true
+  var videoFiles = {};       // id -> {url, file} (só nesta sessão)
+  var uploadingId = null;
+  var downloadingId = null;
+
+  function showToast(msg){
+    var toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+
+  function copyText(text){
+    function fallback(){
+      return new Promise(function(resolve){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+        document.body.removeChild(ta);
+        resolve(ok);
+      });
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, fallback);
+    }
+    return fallback();
+  }
+
+  function byId(id){
+    return state.videos.filter(function(v){ return v.id === id; })[0] || null;
+  }
+
+  function copyButton(label, text, primary){
+    return '<button type="button" class="copy-btn'+(primary ? " primary" : "")+'" data-action="copy"'+
+      ' data-label="'+esc(label)+'" aria-label="Copiar '+esc(label.toLowerCase())+'"'+
+      (text && text.trim() ? "" : " disabled")+'>'+icon(I.copy,16)+'<span>'+esc(label)+'</span></button>';
+  }
+
+  function cardHtml(video, hero){
+    var instance = (hero ? "hero:" : "board:") + video.id;
+    var schedule = fmtSchedule(video.scheduledAt);
+    var fullCaption = [video.description, video.tags].filter(Boolean).join(" ");
+    var media = videoFiles[video.id];
+    var html = '<article class="card'+(hero ? " hero" : "")+'" data-id="'+esc(video.id)+'" data-instance="'+esc(instance)+'">';
+
+    if(media){
+      html += '<video src="'+esc(media.url)+'" controls playsinline preload="metadata" aria-label="Vídeo: '+esc(video.title)+'"></video>';
+    }else{
+      html += '<div class="no-video">'+icon(I.film,32)+
+        '<p class="t">Sem vídeo ainda</p>'+
+        '<p class="s">Roteiro pronto. Quando gerar ou gravar, envia aqui.</p></div>';
+    }
+
+    html += '<div class="card-body">';
+    html += '<div class="chips">';
+    var tone = video.status === "postado" ? "" : (video.status === "a_postar" ? " green" : " amber");
+    html += '<span class="chip'+tone+'">'+esc(STATUS_LABEL[video.status])+'</span>';
+    if(schedule && video.status !== "postado"){
+      html += '<span class="chip amber">'+icon(I.clock,13)+' '+esc(schedule)+'</span>';
+    }
+    if(video.product) html += '<span class="chip">'+esc(video.product)+'</span>';
+    html += '</div>';
+
+    html += '<h3>'+esc(video.title)+'</h3>';
+
+    if(video.description){
+      html += '<p class="desc">'+esc(video.description)+
+        (video.tags ? '<span class="tags"> '+esc(video.tags)+'</span>' : '')+'</p>';
+    }
+
+    html += '<div class="copy-row">'+
+      copyButton("Descrição", video.description, false)+
+      copyButton("Tags", video.tags, false)+
+      copyButton("Copiar tudo", fullCaption, true)+
+      '</div>';
+
+    if(video.status === "postado"){
+      html += '<button type="button" class="metrics" data-action="metrics" aria-label="Métricas de '+esc(video.title)+'">'+
+        '<span class="nums">'+
+        '<span>'+icon(I.eye,15)+' '+fmtNum(video.views)+'</span>'+
+        '<span>'+icon(I.heart,15)+' '+fmtNum(video.likes)+'</span>'+
+        '<span>'+icon(I.comment,15)+' '+fmtNum(video.comments)+'</span>'+
+        '<span class="gained">'+icon(I.users,15)+' +'+fmtNum(video.followersGained)+'</span>'+
+        '</span><span class="edit-nums">Editar números</span></button>';
+    }
+
+    if(video.script){
+      var open = !!openScripts[instance];
+      html += '<div class="script-wrap">'+
+        '<button type="button" class="script-toggle" data-action="script" aria-expanded="'+open+'">Roteiro'+
+        '<span class="chev">'+icon(I.chevron,16)+'</span></button>'+
+        (open ? '<pre class="script">'+esc(video.script)+'</pre>' : '')+
+        '</div>';
+    }
+
+    html += '<div class="actions">';
+    if(video.status !== "postado"){
+      html += '<button type="button" class="btn-posted" data-action="mark-posted">'+icon(I.check,16)+' Marcar postado</button>';
+    }else{
+      html += '<button type="button" class="btn-outline" data-action="back-to-post">Voltar para a postar</button>';
+    }
+    if(media){
+      html += '<button type="button" class="btn-soft" data-action="download" aria-label="Baixar '+esc(video.title)+'"'+
+        (downloadingId === video.id ? " disabled" : "")+'>'+icon(I.download,16)+' '+
+        (downloadingId === video.id ? "Baixando…" : "Baixar")+'</button>';
+    }
+    html += '<button type="button" class="btn-soft" data-action="upload"'+
+      (uploadingId === video.id ? " disabled" : "")+'>'+icon(I.upload,16)+' '+
+      (uploadingId === video.id ? "Enviando…" : (media ? "Trocar vídeo" : "Enviar vídeo"))+'</button>';
+    html += '<input type="file" accept="video/*" class="hidden-file" data-file-for="'+esc(video.id)+'" aria-label="Arquivo de vídeo para '+esc(video.title)+'">';
+    html += '<button type="button" class="btn-outline btn-icon" data-action="edit" aria-label="Editar '+esc(video.title)+'">'+icon(I.pencil,16)+' Editar</button>';
+    if(!confirmDeletes[instance]){
+      html += '<button type="button" class="btn-trash btn-icon" data-action="delete" aria-label="Excluir '+esc(video.title)+'">'+icon(I.trash,16)+'</button>';
+    }else{
+      html += '<span class="confirm-row">'+
+        '<button type="button" class="btn-delete-confirm" data-action="delete-confirm">Excluir mesmo</button>'+
+        '<button type="button" class="btn-outline" data-action="delete-cancel">Cancelar</button></span>';
+    }
+    html += '</div></div></article>';
+    return html;
+  }
+
+  function render(){
+    var videos = state.videos;
+    var followers = state.followers || 0;
+    var goal = state.goal || 1000;
+    var progress = Math.min(100, goal > 0 ? (followers/goal)*100 : 0);
+    var counts = {
+      a_postar: videos.filter(function(v){ return v.status==="a_postar"; }).length,
+      roteiro: videos.filter(function(v){ return v.status==="roteiro"; }).length,
+      postado: videos.filter(function(v){ return v.status==="postado"; }).length,
+      views: videos.reduce(function(sum,v){ return sum + (Number(v.views)||0); }, 0)
+    };
+    var nextVideo = videos.filter(function(v){ return v.status==="a_postar"; })[0] ||
+                    videos.filter(function(v){ return v.status==="roteiro"; })[0] || null;
+
+    var html = "";
+    html += '<section aria-label="Progresso de seguidores" class="progress">'+
+      '<div class="progress-top"><div>'+
+      '<p class="progress-label">Seguidores</p>'+
+      '<p class="progress-num">'+fmtNum(followers)+'<span> / '+fmtNum(goal)+'</span></p>'+
+      '</div>'+
+      '<button type="button" class="btn-update" data-action="followers">'+icon(I.pencil,15)+' Atualizar</button>'+
+      '</div>'+
+      '<div class="bar" role="progressbar" aria-valuenow="'+followers+'" aria-valuemin="0" aria-valuemax="'+goal+'" aria-label="Progresso até a meta de seguidores">'+
+      '<i style="width:'+Math.max(progress, followers > 0 ? 2 : 0)+'%"></i></div>'+
+      '<p class="progress-note">'+
+      (followers >= goal
+        ? "Meta batida. Hora de liberar o afiliado do TikTok Shop e montar a vitrine."
+        : "Faltam "+fmtNum(goal-followers)+" para liberar o afiliado do TikTok Shop. Dois vídeos por dia, 12h e 19h.")+
+      '</p>'+
+      '<div class="counters">'+
+      [["A postar",counts.a_postar],["Roteiros",counts.roteiro],["Postados",counts.postado],["Visualizações",counts.views]]
+        .map(function(s){
+          return '<div class="counter"><b>'+fmtNum(s[1])+'</b><span>'+s[0]+'</span></div>';
+        }).join("")+
+      '</div></section>';
+
+    if(videos.length === 0){
+      html += '<div class="empty-board"><h2>Quadro vazio</h2>'+
+        '<p>Adiciona o primeiro vídeo para começar a postar.</p></div>'+
+        '<button type="button" class="btn-new-empty" data-action="new">'+icon(I.plus,18)+' Novo vídeo</button>';
+    }
+
+    if(nextVideo){
+      var when = fmtSchedule(nextVideo.scheduledAt);
+      html += '<section aria-label="Próximo vídeo" class="next">'+
+        '<h2>Próximo vídeo'+(when ? '<span class="when">'+esc(when)+'</span>' : '')+'</h2>'+
+        '<div class="next-card">'+cardHtml(nextVideo, true)+'</div></section>';
+    }
+
+    if(videos.length > 0){
+      html += '<section aria-label="Quadro de vídeos" class="board">'+
+        '<div class="board-head"><h2>Quadro de vídeos</h2>'+
+        '<button type="button" class="btn-new" data-action="new">'+icon(I.plus,16)+' Novo vídeo</button></div>';
+
+      html += '<div class="tabs" role="tablist" aria-label="Filtrar por status">'+
+        TABS.map(function(t){
+          return '<button type="button" role="tab" data-action="tab" data-filter="'+t[0]+'" aria-selected="'+(filter===t[0])+'">'+t[1]+'</button>';
+        }).join("")+'</div>';
+
+      var visible = filter === "todos" ? videos : videos.filter(function(v){ return v.status===filter; });
+      html += '<div class="list">'+
+        (visible.length === 0
+          ? '<p class="list-empty">Nenhum vídeo aqui ainda.</p>'
+          : visible.map(function(v){ return cardHtml(v,false); }).join(""))+
+        '</div>';
+
+      html += '<div class="kanban">'+STATUS_ORDER.map(function(status){
+        var column = videos.filter(function(v){ return v.status===status; });
+        return '<div><h3 class="col-title">'+esc(STATUS_LABEL[status])+
+          '<span class="count">'+column.length+'</span></h3>'+
+          '<div class="col-cards">'+
+          (column.length === 0
+            ? '<p class="col-empty">Vazio por aqui</p>'
+            : column.map(function(v){ return cardHtml(v,false); }).join(""))+
+          '</div></div>';
+      }).join("")+'</div>';
+
+      html += '</section>';
+    }
+
+    document.getElementById("app").innerHTML = html;
+  }
+
+  /* ---------- sheets ---------- */
+  function closeSheet(){
+    document.getElementById("sheetRoot").innerHTML = "";
+  }
+  function openSheet(title, bodyHtml){
+    document.getElementById("sheetRoot").innerHTML =
+      '<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-label="'+esc(title)+'">'+
+      '<div class="sheet-head"><h2>'+esc(title)+'</h2>'+
+      '<button type="button" class="sheet-close" data-action="close-sheet" aria-label="Fechar">'+icon(I.x,18)+'</button></div>'+
+      bodyHtml+'</div></div>';
+  }
+  function field(label, inner){
+    return '<label class="field"><span>'+esc(label)+'</span>'+inner+'</label>';
+  }
+
+  function openVideoForm(video){
+    var v = video || { title:"", product:"", description:"", tags:"", script:"", scheduledAt:"", status:"roteiro" };
+    var body =
+      '<form id="videoForm">'+
+      field("Título", '<input class="input" name="title" aria-label="Título" value="'+esc(v.title)+'" placeholder="Vídeo 9 — nome do gadget">')+
+      field("Produto", '<input class="input" name="product" aria-label="Produto" value="'+esc(v.product)+'" placeholder="Produto de exemplo">')+
+      field("Descrição (legenda)", '<textarea class="input" name="description" aria-label="Descrição" rows="2" placeholder="Pergunta que gera comentário…">'+esc(v.description)+'</textarea>')+
+      field("Tags", '<input class="input" name="tags" aria-label="Tags" value="'+esc(v.tags)+'" placeholder="#gadgets #tecnologia #achadinhos">')+
+      field("Roteiro", '<textarea class="input" name="script" aria-label="Roteiro" rows="5" placeholder="0–2s: gancho…&#10;2–9s: demonstração…&#10;9–13s: pergunta final…">'+esc(v.script)+'</textarea>')+
+      '<div class="grid-2">'+
+      field("Horário sugerido", '<input class="input" name="scheduledAt" aria-label="Horário sugerido" type="datetime-local" value="'+esc(v.scheduledAt || "")+'">')+
+      field("Status", '<select class="input" name="status" aria-label="Status">'+
+        [["roteiro","Roteiro"],["a_postar","A postar"],["postado","Postado"]].map(function(o){
+          return '<option value="'+o[0]+'"'+(v.status===o[0] ? " selected" : "")+'>'+o[1]+'</option>';
+        }).join("")+'</select>')+
+      '</div>'+
+      '<p class="form-error" id="videoFormError" role="alert" hidden></p>'+
+      '<button type="submit" class="btn-submit">'+(video ? "Salvar alterações" : "Adicionar ao quadro")+'</button>'+
+      '</form>';
+    openSheet(video ? "Editar vídeo" : "Novo vídeo", body);
+    document.getElementById("videoForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var f = ev.target;
+      var title = f.title.value.trim();
+      if(!title){
+        var err = document.getElementById("videoFormError");
+        err.textContent = "Dá um título para o vídeo, tipo “Vídeo 9 — …”.";
+        err.hidden = false;
+        f.title.focus();
+        return;
+      }
+      var data = {
+        title: title,
+        product: f.product.value.trim(),
+        description: f.description.value.trim(),
+        tags: f.tags.value.trim(),
+        script: f.script.value.trim(),
+        scheduledAt: f.scheduledAt.value || null,
+        status: f.status.value
+      };
+      if(video){
+        Object.assign(video, data);
+        showToast("Vídeo atualizado.");
+      }else{
+        data.id = "v" + Date.now().toString(36);
+        data.views = 0; data.likes = 0; data.comments = 0; data.followersGained = 0;
+        state.videos.push(data);
+        showToast("Vídeo adicionado ao quadro.");
+      }
+      save(); closeSheet(); render();
+    });
+  }
+
+  function openMetricsForm(video){
+    function numField(label, name, value){
+      return field(label, '<input class="input" name="'+name+'" aria-label="'+esc(label)+'" type="number" inputmode="numeric" min="0" value="'+esc(value)+'">');
+    }
+    var body =
+      '<p class="sheet-sub">'+esc(video.title)+'</p>'+
+      '<form id="metricsForm"><div class="grid-2">'+
+      numField("Visualizações","views",video.views)+
+      numField("Curtidas","likes",video.likes)+
+      numField("Comentários","comments",video.comments)+
+      numField("Seguidores ganhos","followersGained",video.followersGained)+
+      '</div><button type="submit" class="btn-submit">Salvar números</button></form>';
+    openSheet("Números do vídeo", body);
+    document.getElementById("metricsForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var f = ev.target;
+      ["views","likes","comments","followersGained"].forEach(function(k){
+        video[k] = Math.max(0, parseInt(f[k].value,10) || 0);
+      });
+      save(); closeSheet(); render();
+      showToast("Números registrados.");
+    });
+  }
+
+  function openFollowersForm(){
+    var body =
+      '<form id="followersForm">'+
+      field("Quantos seguidores você tem hoje? Meta: "+fmtNum(state.goal || 1000),
+        '<input class="input" name="followers" aria-label="Seguidores atuais" type="number" inputmode="numeric" min="0" value="'+esc(state.followers || 0)+'">')+
+      '<button type="submit" class="btn-submit">Salvar</button></form>';
+    openSheet("Seguidores do perfil", body);
+    var input = document.querySelector('#followersForm input[name="followers"]');
+    if(input) input.focus();
+    document.getElementById("followersForm").addEventListener("submit", function(ev){
+      ev.preventDefault();
+      state.followers = Math.max(0, parseInt(ev.target.followers.value,10) || 0);
+      save(); closeSheet(); render();
+      showToast("Seguidores atualizados.");
+    });
+  }
+
+  /* ---------- ações ---------- */
+  function downloadVideo(video){
+    var media = videoFiles[video.id];
+    if(!media){
+      showToast("O arquivo desse vídeo não está mais no app. Envia o vídeo de novo pelo botão Trocar vídeo.");
+      return;
+    }
+    downloadingId = video.id;
+    render();
+    var ext = media.file.type.includes("webm") ? "webm" : media.file.type.includes("quicktime") ? "mov" : "mp4";
+    var fileName = video.title.replace(/[^\p{L}\p{N}]+/gu,"-") + "." + ext;
+    var file = new File([media.file], fileName, { type: media.file.type || "video/mp4" });
+    function done(){ downloadingId = null; render(); }
+    if(navigator.canShare && navigator.canShare({ files:[file] })){
+      navigator.share({ files:[file], title:video.title }).then(function(){
+        showToast("Pronto: salva o vídeo na galeria para postar no TikTok e no Instagram.");
+        done();
+      }, function(err){
+        if(!(err && err.name === "AbortError")) anchorDownload();
+        else done();
+      });
+    }else{
+      anchorDownload();
+    }
+    function anchorDownload(){
+      var anchor = document.createElement("a");
+      anchor.href = media.url;
+      anchor.download = fileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      showToast("Download iniciado. Confere na galeria/downloads do celular.");
+      done();
+    }
+  }
+
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest("button[data-action]");
+    if(!btn) return;
+    var action = btn.getAttribute("data-action");
+
+    if(action === "close-sheet"){ closeSheet(); return; }
+    if(action === "new"){ openVideoForm(null); return; }
+    if(action === "followers"){ openFollowersForm(); return; }
+    if(action === "tab"){ filter = btn.getAttribute("data-filter"); render(); return; }
+
+    var cardEl = btn.closest(".card");
+    if(!cardEl) return;
+    var video = byId(cardEl.getAttribute("data-id"));
+    var instance = cardEl.getAttribute("data-instance");
+    if(!video) return;
+
+    if(action === "copy"){
+      var label = btn.getAttribute("data-label");
+      var text = label === "Descrição" ? video.description
+               : label === "Tags" ? video.tags
+               : [video.description, video.tags].filter(Boolean).join(" ");
+      copyText(text).then(function(ok){
+        if(ok){
+          var span = btn.querySelector("span");
+          var original = span.textContent;
+          btn.innerHTML = icon(I.check,16) + "<span>Copiado</span>";
+          showToast(label + " copiado. É só colar no TikTok.");
+          setTimeout(function(){
+            btn.innerHTML = icon(I.copy,16) + "<span>" + esc(original) + "</span>";
+          }, 2000);
+        }else{
+          showToast("Não consegui copiar. Segura o texto e copia na mão.");
+        }
+      });
+    }
+    else if(action === "script"){
+      openScripts[instance] = !openScripts[instance];
+      render();
+    }
+    else if(action === "mark-posted"){
+      video.status = "postado";
+      save(); render();
+      showToast("Marcado como postado. Boa!");
+    }
+    else if(action === "back-to-post"){
+      video.status = "a_postar";
+      save(); render();
+      showToast("Status atualizado.");
+    }
+    else if(action === "download"){
+      downloadVideo(video);
+    }
+    else if(action === "upload"){
+      var input = cardEl.querySelector('input[type="file"]');
+      if(input) input.click();
+    }
+    else if(action === "edit"){
+      openVideoForm(video);
+    }
+    else if(action === "metrics"){
+      openMetricsForm(video);
+    }
+    else if(action === "delete"){
+      confirmDeletes[instance] = true;
+      render();
+    }
+    else if(action === "delete-cancel"){
+      delete confirmDeletes[instance];
+      render();
+    }
+    else if(action === "delete-confirm"){
+      if(videoFiles[video.id]) URL.revokeObjectURL(videoFiles[video.id].url);
+      delete videoFiles[video.id];
+      state.videos = state.videos.filter(function(v){ return v.id !== video.id; });
+      save(); render();
+      showToast("Vídeo excluído.");
+    }
+  });
+
+  document.addEventListener("change", function(ev){
+    var input = ev.target.closest('input[type="file"][data-file-for]');
+    if(!input) return;
+    var video = byId(input.getAttribute("data-file-for"));
+    var file = input.files && input.files[0];
+    input.value = "";
+    if(!video || !file) return;
+    if(file.size > 60 * 1024 * 1024){
+      showToast("Vídeo muito grande (acima de 60 MB). Exporta menor e tenta de novo.");
+      return;
+    }
+    if(file.type && file.type.indexOf("video/") !== 0){
+      showToast("Não consegui enviar o vídeo. Confere o arquivo e tenta de novo.");
+      return;
+    }
+    uploadingId = video.id;
+    render();
+    setTimeout(function(){
+      if(videoFiles[video.id]) URL.revokeObjectURL(videoFiles[video.id].url);
+      videoFiles[video.id] = { url: URL.createObjectURL(file), file: file };
+      if(video.status === "roteiro") video.status = "a_postar";
+      uploadingId = null;
+      save(); render();
+      showToast("Vídeo enviado e pronto para postar.");
+    }, 300);
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape") closeSheet();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
